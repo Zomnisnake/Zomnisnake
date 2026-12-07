@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Zomni Snake</title><link rel="icon" type="image/png" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a1430"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/multiplayer.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/leaderboard.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/i18n.css">
+<link rel="stylesheet" href="css/lan.css">
+</head><body><div id="spl"><div class="splb"><h1 id="spl-t">Zomni <span>Snake</span></h1><canvas id="spl-c" aria-hidden="true"></canvas></div></div>
+<div id="stage">
+<canvas id="c"></canvas>
+<div id="warn"></div>
+<div id="combo"></div>
+<div id="kfeed"></div>
+<div id="hud">
+ <div id="lf"><div class="p" id="tl"><b id="nm"></b> · <span data-i="6"></span> <b id="ln">10</b> · <span data-i="7"></span> <b id="kl">0</b>
+  <div class="cr"><span id="ci"></span><span data-i="47"></span>: <b id="cn">0</b> <span style="opacity:.85">(+<b id="cs">0</b>)</span></div>
+  <div id="ms" style="margin-top:3px"></div><div class="bar"><i id="mb"></i></div><div id="lvh"><b id="lvn">Lv 1</b><div class="bar"><i id="lvb"></i></div><small id="lvx"></small></div></div><div id="lb"></div><div id="wx" style="font-size:10px;margin-top:5px;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;opacity:.9"></div></div>
+ <div id="top-btns"><button class="p" id="mu"></button><button class="p" id="pz"></button></div>
+ <canvas id="mm" width="140" height="140"></canvas>
+ <div id="jz"><div id="jb"><div id="ja"></div><div id="jk"></div></div></div>
+ <div id="bt"><button id="sk"></button><button id="bo"></button></div>
+</div>
+<div id="intro">
+<canvas id="hero-snake" aria-hidden="true"></canvas>
+<div class="ic il"><h1 id="ti" data-i="0"></h1><input id="pn" maxlength="14" autocomplete="off"></div><div class="ic ir"><div data-i="2" style="opacity:.85"></div><div id="lg"></div><div class="ibt"><button class="b" id="st" data-i="24" style="background:#fff"></button><button class="b" id="nx" data-i="3"></button></div></div></div>
+<div id="menu" style="display:none"><div id="mhw"><div id="mh"><button class="p" id="back" style="position:static;border:0;color:#fff;cursor:pointer;width:34px;height:34px;padding:6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"></button><div id="tabs"><button data-t="0" data-i="36"></button><button data-t="1" data-i="37"></button><button data-t="4" id="tabi"></button><button data-t="2" id="tabp"></button><button data-t="3" id="taba"></button><button data-t="5" id="tabl"></button></div><div id="wr"><div id="rc"></div><div id="lvchip"><b id="lvc-n">Lv 1</b><div class="bar"><i id="lvc-b"></i></div></div><div id="wal"></div></div><div id="act-col"><button class="b" id="go" data-i="5"></button><div id="act-sub"><button id="qbtn"><span id="qbtn-ico"></span><span id="qbtn-txt"></span><span id="qdot">0</span></button><button class="p" id="gift"></button><button class="p" id="gear"></button></div></div></div><div id="subtabs"><button data-s="0"></button><button data-s="1"></button><button data-s="2"></button><button data-s="3"></button></div></div><div class="grid" id="grid"></div></div>
+<div id="pause"><div class="p" style="position:static;padding:22px;width:min(320px,calc(88*var(--vw)))"><h2 style="margin:0 0 12px" data-i="50"></h2><button class="b sm" id="resm" data-i="51"></button><button class="b sm" id="pset" style="background:#fff" data-i="24"></button><button class="b sm" id="quit" style="background:#e5646b;color:#fff" data-i="52"></button></div></div>
+<div id="set"><div class="p" style="position:static;padding:16px;width:min(360px,calc(92*var(--vw)));margin:auto"><h3 style="margin:0 0 6px" data-i="24"></h3>
+ <div class="row" style="flex-wrap:wrap"><span data-i="2"></span><div class="seg" id="slgb" style="max-width:none;justify-content:flex-end"></div></div>
+ <div class="row"><span data-i="25"></span><div class="seg" id="fpsb"></div></div>
+ <div class="row"><span data-i="26"></span><div class="seg" id="qb"></div></div>
+ <div class="row"><span data-i="30"></span><input type="range" id="vm" min="0" max="1" step=".05"></div>
+ <div class="row"><span data-i="31"></span><input type="range" id="vs" min="0" max="1" step=".05"></div>
+ <div class="row"><span data-i="32"></span><input type="checkbox" id="nmc"></div>
+ <button class="b sm" id="rst" style="background:#e5646b;color:#fff" data-i="33"></button><button class="b sm" id="sc" data-i="35"></button></div></div>
+<div id="over"><div class="p" style="position:static;padding:22px"><h2 style="margin:0 0 8px" data-i="12"></h2><div id="res"></div><div id="rec" style="color:#ffd23f;font-weight:700;margin-top:6px"></div><div id="lvrun"></div><br><button class="b" id="rvb" style="display:none;background:linear-gradient(180deg,#3ddc84,#1a936f);color:#fff"></button><button class="b" id="again" data-i="13"></button><button class="b" id="chg" style="background:#fff" data-i="14"></button></div></div>
+<div class="scr" id="mode"><h2 style="margin:0 0 6px;font-size:clamp(22px,calc(6*var(--vw)),34px)" data-x="0"></h2><button class="mb" id="m1" data-x="1"></button><button class="mb" id="m5"></button><button class="mb" id="m6">Multiplayer Online</button><button class="mb" id="m2" data-x="2"></button><button class="mb" id="m3" data-x="3"></button><button class="mb" id="m4" data-nx="quick"></button><button class="b" id="mbk" style="background:#fff" data-x="4"></button></div>
+<div class="scr" id="net"></div>
+<div class="scr" id="lan"></div>
+<div id="lanov"></div>
+<div id="qmodal"><div class="qbox"><div class="qtop"><div class="qtabs"><button id="qtab-d" class="on"></button><button id="qtab-w"></button></div><button class="b" id="qclose" style="margin:0;padding:6px 12px;font-size:12px"></button></div><div id="qreset-note" style="font-size:10.5px;opacity:.75"></div><div class="qlist" id="qlist"></div></div></div>
+<div id="ad"><div class="adbox"><div class="adtop"><span id="ad-tag"></span><div class="seg" id="ad-plat"></div></div><div id="ad-vid"></div><div class="adbar"><i id="ad-bar"></i></div><div id="ad-id"></div><button class="b sm" id="ad-ok"></button><button class="b sm" id="ad-x" style="background:#fff"></button></div></div>
+<div id="fit"><div class="fitbox"><div class="fithd"><b id="fit-name"></b><button class="b sm" id="fit-x" style="width:auto;background:#fff;margin:0;padding:6px 14px">&times;</button></div><canvas id="fit-c" width="720" height="520"></canvas><div id="fit-dom"></div><div class="fitft"><div id="fit-meta"></div><div id="fit-ctl"><button class="b sm" id="fit-spin" style="width:auto;margin:0;padding:6px 14px;background:#fff"></button></div><div id="fit-row"><div id="fit-info"></div><button class="b" id="fit-act"></button></div></div></div></div>
+<div id="lgm"><div class="qbox lgbox"><div class="qtop"><b id="lg-t"></b><button class="b" id="lg-x" style="margin:0;padding:6px 12px;font-size:12px"></button></div><div class="drhd" id="dr-hd"></div><div id="lg-note"></div><div class="lgg" id="lg-g"></div><div class="drleg" id="dr-leg"></div><div class="lgb"><button class="b" id="lg-claim"></button><button class="b" id="lg-x2"></button></div><div id="dr-rule"></div><div id="dr-fx"></div></div></div>
+<div id="lvup"><div class="lvbox"><div id="lvu-sp"></div><div class="lvt" id="lvu-t"></div><div class="lvring"><b id="lvu-n"></b></div><div id="lvu-s" style="font-size:13px;opacity:.9"></div><div class="bar big"><i id="lvu-b"></i></div><div id="lvu-x" style="font-size:12px;opacity:.85;margin-top:3px"></div><div class="lvrw" id="lvu-r"></div><div id="lvu-m" style="font-size:11.5px;color:#7dd3fc;margin-bottom:8px"></div><button class="b" id="lvu-ok"></button></div></div>
+<div id="lvbn"></div><div id="xpfl"></div><div id="ncs"></div><div id="nres"></div><div id="ncd"></div><div id="toast"></div>
+</div>
+<script src="js/00-boot.js"></script>
+<script src="js/01-core.js"></script>
+<script src="js/02-art.js"></script>
+<script src="js/03-layout-input.js"></script>
+<script src="js/04-quests.js"></script>
+<script src="js/05-gameplay.js"></script>
+<script src="js/06-login.js"></script>
+<script src="js/07-level.js"></script>
+<script src="js/08-achievements.js"></script>
+<script src="js/09-shop.js"></script>
+<script src="js/10-profile.js"></script>
+<script src="js/11-menu-ads.js"></script>
+<script src="js/12-multiplayer.js"></script>
+<script src="js/13-leaderboard.js"></script>
+<script src="js/14-ad-config.js"></script>
+<script src="js/15-ads.js"></script>
+<script src="js/16-ui.js"></script>
+<script src="js/17-settings.js"></script>
+<script src="js/lang/ja.js"></script>
+<script src="js/lang/es.js"></script>
+<script src="js/lang/pt.js"></script>
+<script src="js/lang/de.js"></script>
+<script src="js/lang/fr.js"></script>
+<script src="js/lang/id.js"></script>
+<script src="js/lang/ar.js"></script>
+<script src="js/lang/ru.js"></script>
+<script src="js/lang/hi.js"></script>
+<script src="js/lang/tr.js"></script>
+<script src="js/18-i18n.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/19-lan-bridge.js"></script>
+<script src="js/20-lan-proto.js"></script>
+<script src="js/21-lan-room.js"></script>
+<script src="js/22-lan-ui.js"></script>
+<script src="js/23-lan-match.js"></script>
+<script src="js/24-lan-recover.js"></script>
+<script src="js/25-intro-snakes.js"></script>
+<script src="js/26-save-merge.js"></script>
+<script src="js/27-cloud-save.js"></script>
+</body></html>
+</body></html>
